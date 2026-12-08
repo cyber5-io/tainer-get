@@ -40,7 +40,9 @@ previous pkg, which that deploy still serves).
   run daily from the site's cron) renews the `*.tainer.me` certificate with lego and
   publishes it to `$HOME/tainer-me-certs/` (outside `deploys/`); the build script links
   that into each deploy's docroot. Its Bunny DNS key lives in `$HOME/certs-renew.env`
-  (`BUNNY_API_KEY=…`), created by hand on the server — never in this public repo. The
+  (`BUNNY_API_KEY=…`), created by hand on the server — never in this public repo. lego
+  itself is installed by `scripts/install-lego.sh` (pinned version + sha256; bump the pin
+  to upgrade). The
   public URL `https://get.tainer.dev/tainer.me/…` must never change: it is baked into
   shipped tainers.
 - No Node, no workers: this is a static site assembled at build time.
