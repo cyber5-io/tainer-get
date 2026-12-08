@@ -21,12 +21,12 @@ GitHub Releases here (`vX.Y.Z` → `tainer-dist-X.Y.Z.pkg`), never committed to 
 ## Releasing (driven from the tainer repo)
 
 `make release` in `core/` builds and notarizes the pkg and regenerates `latest.json`.
-Publishing a version here is then:
+Then:
 
-1. `gh release create vX.Y.Z --repo cyber5-io/tainer-get --title "tainer X.Y.Z" --notes "<notes>" tainer-dist-X.Y.Z.pkg`
-2. Copy the new `latest.json` in, prepend the version + sha256 to `versions.txt`.
-3. Commit `build: X.Y.Z`, tag `vX.Y.Z`, push `main` and the tag.
-4. Deploy when ready: `scripts/promote vX.Y.Z` — Enhance redeploys from the `live` tag.
+1. `make publish-channel` in `core/` — updates `latest.json` + `versions.txt` here, commits
+   `build: X.Y.Z`, tags `vX.Y.Z`, pushes, and uploads the pkg as the release's asset
+   (`core/scripts/publish-channel.sh`).
+2. Deploy when ready: `scripts/promote vX.Y.Z` — Enhance redeploys from the `live` tag.
 
 To roll back, `scripts/promote` the previous tag (its `latest.json` points at the
 previous pkg, which that deploy still serves).
