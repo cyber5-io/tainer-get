@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/sh
 # Enhance build script for get.tainer.dev: assembles the docroot (site/) from
 # this checkout. The pkg binaries are not in git — each version listed in
 # versions.txt is downloaded from this repo's GitHub release assets and
@@ -13,7 +13,7 @@
 # deploys, at $CERTS_DIR (default $HOME/tainer-me-certs). Each deploy links
 # it into the docroot so https://get.tainer.dev/tainer.me/ keeps serving the
 # path baked into every installed tainer.
-set -euo pipefail
+set -eu
 
 REPO="cyber5-io/tainer-get"
 CERTS_DIR="${CERTS_DIR:-$HOME/tainer-me-certs}"
