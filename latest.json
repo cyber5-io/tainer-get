@@ -1,0 +1,11 @@
+{
+  "tainer": {
+    "version": "1.6.2",
+    "url": "https://get.tainer.dev/releases/1.6.2/tainer-dist-1.6.2.pkg",
+    "sha256": "34f6ca03daaffb4ccd24b4b7ccc20feef8fd1c0c15b25d8ade3e50d2b76e13bc",
+    "notes": "New in 1.6.2: settings backup — sign in and this machine's tainer settings are backed up to your account, encrypted (tainer backup now / status / restore); the dashboard sign-in page now makes the case for a free account; updates show the control dashboard's current and new versions; signing out never hangs."
+  },
+  "control": {
+    "tag": "1.0.6"
+  }
+}

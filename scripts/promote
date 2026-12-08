@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# promote vX.Y.Z: move the `live` tag to an existing release tag and push it.
+# --dry-run prints the two commands instead of running them.
+set -euo pipefail
+
+dry=0
+if [ "${1:-}" = "--dry-run" ]; then dry=1; shift; fi
+
+if [ $# -ne 1 ] || ! [[ "$1" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  echo "usage: promote [--dry-run] vX.Y.Z" >&2
+  exit 2
+fi
+tag="$1"
+
+if ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+  echo "promote: tag $tag does not exist" >&2
+  exit 1
+fi
+
+tag_cmd=(git tag -f -a live "$tag^{}" -m "live: $tag")
+push_cmd=(git push -f origin refs/tags/live)
+
+if [ "$dry" = 1 ]; then
+  printf '%q ' "${tag_cmd[@]}"; echo
+  printf '%q ' "${push_cmd[@]}"; echo
+  exit 0
+fi
+
+"${tag_cmd[@]}"
+"${push_cmd[@]}"

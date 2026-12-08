@@ -1,0 +1,46 @@
+# tainer-get
+
+The release channel behind **https://get.tainer.dev**: `latest.json` (what `tainer update`
+reads), the release pkgs, and the `tainer.me/` cert bundle that every installed tainer
+fetches daily. This repo holds the channel *metadata*; the pkg binaries are attached to
+GitHub Releases here (`vX.Y.Z` → `tainer-dist-X.Y.Z.pkg`), never committed to git.
+
+## Layout
+
+- `latest.json` — the channel document, served at `/latest.json`. Its pkg URLs stay on
+  `https://get.tainer.dev/releases/<v>/…`; GitHub is storage, not the public surface.
+- `versions.txt` — `<version> <sha256>` per line: the releases a deploy downloads and
+  serves. Keep the current release plus at least the previous one (a cached `latest.json`
+  may point at the previous pkg for up to a day). Drop old lines freely after that.
+- `scripts/enhance-build.sh` — assembles `site/` on the server at deploy time: copies
+  `latest.json`, downloads + sha256-verifies each listed pkg from the release assets, and
+  symlinks `tainer.me` → the lego-maintained cert dir.
+- `scripts/promote` — moves the annotated `live` tag onto a release tag and force-pushes
+  it, which triggers the Enhance auto-deploy.
+
+## Releasing (driven from the tainer repo)
+
+`make release` in `core/` builds and notarizes the pkg and regenerates `latest.json`.
+Publishing a version here is then:
+
+1. `gh release create vX.Y.Z --repo cyber5-io/tainer-get --title "tainer X.Y.Z" --notes "<notes>" tainer-dist-X.Y.Z.pkg`
+2. Copy the new `latest.json` in, prepend the version + sha256 to `versions.txt`.
+3. Commit `build: X.Y.Z`, tag `vX.Y.Z`, push `main` and the tag.
+4. Deploy when ready: `scripts/promote vX.Y.Z` — Enhance redeploys from the `live` tag.
+
+To roll back, `scripts/promote` the previous tag (its `latest.json` points at the
+previous pkg, which that deploy still serves).
+
+## Enhance settings (get.tainer.dev)
+
+- **Repository:** `cyber5-io/tainer-get`, ref `live` (a tag), auto-deploy on push.
+- **Build command:** `scripts/enhance-build.sh`
+- **Docroot:** `deploys/current/site` — only the assembled channel files; never the repo root.
+- **Certs:** lego writes the tainer.me bundle to `$HOME/tainer-me-certs/` (outside
+  `deploys/`); the build script links it into each deploy's docroot. The public URL
+  `https://get.tainer.dev/tainer.me/…` must never change: it is baked into shipped tainers.
+- No Node, no workers: this is a static site assembled at build time.
+
+Releases older than `versions.txt` stop being served after a deploy. That only affects
+a `latest.json` cached for less than a day (covered by keeping the previous version) or
+someone fetching an ancient pkg URL, which shipped tainers never do.
