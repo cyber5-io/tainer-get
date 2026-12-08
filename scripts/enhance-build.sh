@@ -48,4 +48,7 @@ else
   echo "warning: $CERTS_DIR missing — /tainer.me/ will 404 until lego writes there" >&2
 fi
 
+# The cert-renew cron runs $HOME/certs-renew.sh; keep it in step with git.
+install -m 755 scripts/certs-renew.sh "$HOME/certs-renew.sh"
+
 echo "site/ assembled: $(ls site/releases)"

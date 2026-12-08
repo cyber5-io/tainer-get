@@ -36,9 +36,13 @@ previous pkg, which that deploy still serves).
 - **Repository:** `cyber5-io/tainer-get`, ref `live` (a tag), auto-deploy on push.
 - **Build command:** `scripts/enhance-build.sh`
 - **Docroot:** `deploys/current/site` — only the assembled channel files; never the repo root.
-- **Certs:** lego writes the tainer.me bundle to `$HOME/tainer-me-certs/` (outside
-  `deploys/`); the build script links it into each deploy's docroot. The public URL
-  `https://get.tainer.dev/tainer.me/…` must never change: it is baked into shipped tainers.
+- **Certs:** `scripts/certs-renew.sh` (installed to `$HOME/certs-renew.sh` by every deploy,
+  run daily from the site's cron) renews the `*.tainer.me` certificate with lego and
+  publishes it to `$HOME/tainer-me-certs/` (outside `deploys/`); the build script links
+  that into each deploy's docroot. Its Bunny DNS key lives in `$HOME/certs-renew.env`
+  (`BUNNY_API_KEY=…`), created by hand on the server — never in this public repo. The
+  public URL `https://get.tainer.dev/tainer.me/…` must never change: it is baked into
+  shipped tainers.
 - No Node, no workers: this is a static site assembled at build time.
 
 Releases older than `versions.txt` stop being served after a deploy. That only affects
