@@ -1,9 +1,9 @@
 {
   "tainer": {
-    "version": "1.6.3",
-    "url": "https://get.tainer.dev/releases/1.6.3/tainer-dist-1.6.3.pkg",
-    "sha256": "b4af0012d38bd8b1745273cac34d72165d08f4783722aeda80d1da84fa355482",
-    "notes": "New in 1.6.3: the menu app's dialogs show the tainer icon."
+    "version": "1.6.4",
+    "url": "https://get.tainer.dev/releases/1.6.4/tainer-dist-1.6.4.pkg",
+    "sha256": "14ce5a06b8908bafca98841d26d799b40cf96d82669bfd0374a40a5f02308736",
+    "notes": "New in 1.6.4: pods without a database restart reliably, and Linux installers (.deb, beta) ship alongside the Mac package."
   },
   "control": {
     "tag": "1.0.6"
