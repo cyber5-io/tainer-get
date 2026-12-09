@@ -1,9 +1,9 @@
 {
   "tainer": {
-    "version": "1.6.4",
-    "url": "https://get.tainer.dev/releases/1.6.4/tainer-dist-1.6.4.pkg",
-    "sha256": "14ce5a06b8908bafca98841d26d799b40cf96d82669bfd0374a40a5f02308736",
-    "notes": "New in 1.6.4: pods without a database restart reliably, and Linux installers (.deb, beta) ship alongside the Mac package."
+    "version": "1.6.5",
+    "url": "https://get.tainer.dev/releases/1.6.5/tainer-dist-1.6.5.pkg",
+    "sha256": "6af15e05c3a02bc5b27f7fea5c06c56fac7550f2811f5924b1f2da1a161c944d",
+    "notes": "New in 1.6.5: pods can reach each other and themselves at their public URLs (https://<pod>.tainer.me works from inside any pod)."
   },
   "control": {
     "tag": "1.0.6"
