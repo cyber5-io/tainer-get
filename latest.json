@@ -1,9 +1,9 @@
 {
   "tainer": {
-    "version": "1.6.5",
-    "url": "https://get.tainer.dev/releases/1.6.5/tainer-dist-1.6.5.pkg",
-    "sha256": "6af15e05c3a02bc5b27f7fea5c06c56fac7550f2811f5924b1f2da1a161c944d",
-    "notes": "New in 1.6.5: pods can reach each other and themselves at their public URLs (https://<pod>.tainer.me works from inside any pod)."
+    "version": "1.6.6",
+    "url": "https://get.tainer.dev/releases/1.6.6/tainer-dist-1.6.6.pkg",
+    "sha256": "13d499be9dbfd2475fdcfcd4a3897b173bdaf61a1009f41af0113cd4f0a30e7e",
+    "notes": "New in 1.6.6: declare OS packages in tainer.yaml (runtime.packages: [chromium, font-noto-cjk]) and tainer keeps them installed in your app container — installed on first start, restored automatically after updates, zero work on ordinary restarts."
   },
   "control": {
     "tag": "1.0.6"
