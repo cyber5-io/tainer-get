@@ -1,11 +1,11 @@
 {
   "tainer": {
-    "version": "1.6.6",
-    "url": "https://get.tainer.dev/releases/1.6.6/tainer-dist-1.6.6.pkg",
-    "sha256": "13d499be9dbfd2475fdcfcd4a3897b173bdaf61a1009f41af0113cd4f0a30e7e",
-    "notes": "New in 1.6.6: declare OS packages in tainer.yaml (runtime.packages: [chromium, font-noto-cjk]) and tainer keeps them installed in your app container — installed on first start, restored automatically after updates, zero work on ordinary restarts."
+    "version": "1.6.7",
+    "url": "https://get.tainer.dev/releases/1.6.7/tainer-dist-1.6.7.pkg",
+    "sha256": "347b8df46d4cf78133bcec1b3cffb48b2828d56ec6291757546cbab8e98c7f39",
+    "notes": "Linux fixes: pods and the dashboard now start cleanly on native Linux — a user-id collision in the app images, a systemd start-up leak that crashed node apps, and dashboard access to tainer's control files are all fixed, the SSH router is pinned to a known-good version, and tainer doctor now understands Linux setups. No behaviour changes on macOS."
   },
   "control": {
-    "tag": "1.0.6"
+    "tag": "1.0.7"
   }
 }
