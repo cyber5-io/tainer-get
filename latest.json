@@ -3,7 +3,7 @@
     "version": "1.6.8",
     "url": "https://get.tainer.dev/releases/1.6.8/tainer-dist-1.6.8.pkg",
     "sha256": "cc8b80f506b63f9cbdb0be28a15d04da40d07eac17343fab3194d82a1411d0f8",
-    "notes": "The dashboard on Linux now acts as you: signing in works, your pods are listed, and a sign-in can no longer take the dashboard down. On Linux, tainer commands run as root are also kept away from the dashboard's own pod. No changes on macOS."
+    "notes": "Fixes for the dashboard on Linux: signing in works, your pods show up, and a sign-in can't take the page down. Nothing changes on macOS."
   },
   "control": {
     "tag": "1.0.7"
