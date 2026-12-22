@@ -1,11 +1,23 @@
 {
   "tainer": {
-    "version": "1.7.0",
-    "url": "https://get.tainer.dev/releases/1.7.0/tainer-dist-1.7.0.pkg",
-    "sha256": "65fdb447359b34e8d9c415587b9bbfc36f7ad88b159eedcb5663b3c6e76c9d77",
-    "notes": "Deleting a pod is finally worry-free: tainer saves your database first, shuts containers down gently, and tells it straight when a folder is already gone. Plus a sharper new-pod wizard and copy-ready pod facts."
+    "version": "1.7.1",
+    "url": "https://get.tainer.dev/releases/1.7.1/tainer-dist-1.7.1.pkg",
+    "sha256": "1e4d5ee63f7e2f03ad499bf627fd406eb83d8d2955fbc5a4b8dbb600976f978d",
+    "notes": "tainer now updates itself on Linux too: one click in the menu, authenticate, done \u2014 no more package-manager detours. Nothing changes on macOS."
   },
   "control": {
     "tag": "1.0.15"
+  },
+  "linux": {
+    "version": "1.7.1",
+    "notes": "tainer now updates itself on Linux too: one click in the menu, authenticate, done \u2014 no more package-manager detours. Nothing changes on macOS.",
+    "amd64": {
+      "url": "https://github.com/cyber5-io/tainer-get/releases/download/v1.7.1/tainer_1.7.1_amd64.deb",
+      "sha256": "fb7ed13eee8bec91b4d41d4e6ed186cbd36e2de94df05ba5505e2303a89cbdb6"
+    },
+    "arm64": {
+      "url": "https://github.com/cyber5-io/tainer-get/releases/download/v1.7.1/tainer_1.7.1_arm64.deb",
+      "sha256": "b0fbf8659edeb0bc5147eb0367b78157e7494d0789bb7dd8db00d77fbdfa5ddb"
+    }
   }
 }
