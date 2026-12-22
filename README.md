@@ -9,6 +9,11 @@ GitHub Releases here (`vX.Y.Z` → `tainer-dist-X.Y.Z.pkg`), never committed to 
 
 - `latest.json` — the channel document, served at `/latest.json`. Its pkg URLs stay on
   `https://get.tainer.dev/releases/<v>/…`; GitHub is storage, not the public surface.
+  The `tainer` block is the Mac release (the name predates other platforms and every
+  shipped Mac client reads it); the `linux` block carries its own version and per-arch
+  deb `{url, sha256}` pairs pointing at the GitHub release assets, so a Mac release can
+  ship first and Linux follow when its installers are built (publish-channel merges:
+  debs at hand refresh the block, none at hand carries the standing one forward).
 - `versions.txt` — `<version> <sha256>` per line: the releases a deploy downloads and
   serves. Keep the current release plus at least the previous one (a cached `latest.json`
   may point at the previous pkg for up to a day). Drop old lines freely after that.
